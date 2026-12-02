@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Assign Subject Workload</h1>
+<form method="post" class="bg-white p-5 rounded-xl border mb-6 grid grid-cols-1 sm:grid-cols-5 gap-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <select name="faculty_id" required class="border rounded-lg px-3 py-2 text-sm bg-white">
+    {% for f in faculty %}<option value="{{ f['id'] }}">{{ f['name'] }}</option>{% endfor %}
+  </select>
+  <input type="text" name="subject" placeholder="Subject (e.g., BCS503 ToC)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="class_name" placeholder="Class (e.g., 5th Sem A)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="semester" placeholder="Semester (e.g., 5)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="number" name="hours" min="1" max="40" value="4" required class="border rounded-lg px-3 py-2 text-sm" />
+  <button type="submit" class="sm:col-span-5 bg-emerald-600 text-white font-semibold py-2 rounded-lg text-sm">+ Allocate Workload</button>
+</form>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 border-b text-xs uppercase text-slate-500">
+      <tr><th class="p-3">Faculty</th><th class="p-3">Subject</th><th class="p-3">Class</th><th class="p-3">Sem</th><th class="p-3">Hours</th><th class="p-3">Action</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for a in assignments %}
+      <tr>
+        <td class="p-3 font-medium">{{ a['faculty_name'] }}</td>
+        <td class="p-3">{{ a['subject'] }}</td>
+        <td class="p-3">{{ a['class_name'] }}</td>
+        <td class="p-3">{{ a['semester'] }}</td>
+        <td class="p-3 font-bold">{{ a['hours'] }}h</td>
+        <td class="p-3">
+          <form method="post" action="{{ url_for('workload.delete_workload', workload_id=a['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="text-rose-600 text-xs hover:underline">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

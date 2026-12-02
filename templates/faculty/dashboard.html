@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-1">Welcome, {{ profile['name'] }}</h1>
+<p class="text-sm text-slate-500 mb-6">{{ profile['designation'] }} &bull; {{ profile['department'] }}</p>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Assigned Subjects</div><div class="text-2xl font-bold">{{ stats['assignment_count'] }}</div></div>
+  <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Weekly Teaching Hours</div><div class="text-2xl font-bold text-indigo-600">{{ stats['weekly_hours'] }} hrs</div></div>
+  <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Timetable Slots</div><div class="text-2xl font-bold">{{ stats['timetable_count'] }}</div></div>
+  <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Dept. Duties</div><div class="text-2xl font-bold">{{ stats['duty_count'] }}</div></div>
+</div>
+{% endblock %}

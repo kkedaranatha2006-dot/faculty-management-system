@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-xl border max-w-xl space-y-4">
+  <h1 class="text-xl font-bold">{{ faculty['name'] }}</h1>
+  <p class="text-sm text-slate-600">{{ faculty['designation'] }} &bull; {{ faculty['department'] }} &bull; Username: <code>{{ faculty['username'] }}</code></p>
+  <form method="post" action="{{ url_for('hod.faculty_status', faculty_id=faculty['id']) }}" class="flex gap-2 items-center pt-2 border-t">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <select name="status" class="border rounded px-3 py-1.5 text-sm">
+      <option value="active" {% if faculty['status']=='active' %}selected{% endif %}>Active</option>
+      <option value="disabled" {% if faculty['status']=='disabled' %}selected{% endif %}>Disabled</option>
+    </select>
+    <button type="submit" class="bg-slate-800 text-white px-3 py-1.5 rounded text-sm">Update Status</button>
+  </form>
+  <form method="post" action="{{ url_for('hod.delete_faculty', faculty_id=faculty['id']) }}" class="pt-2 border-t">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="submit" class="bg-rose-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Delete Faculty</button>
+  </form>
+</div>
+{% endblock %}

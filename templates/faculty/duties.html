@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">My Departmental Responsibilities</h1>
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 border-b text-xs uppercase text-slate-500">
+      <tr><th class="p-3">Responsibility</th><th class="p-3">Details</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for d in duties %}
+      <tr><td class="p-3 font-semibold">{{ d['duty'] }}</td><td class="p-3">{{ d['details'] or '-' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

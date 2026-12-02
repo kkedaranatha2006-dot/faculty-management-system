@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Manage Department Faculty</h1>
+<form method="post" class="bg-white p-5 rounded-xl border mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <input type="text" name="name" placeholder="Faculty Name" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="department" value="Computer Science & Engineering" placeholder="Department" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="email" name="email" placeholder="Email" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="designation" placeholder="Designation (e.g., Assistant Professor)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="username" placeholder="Login Username" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="password" name="temporary_password" placeholder="Temp Password (12+ chars)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <button type="submit" class="sm:col-span-3 bg-indigo-600 text-white font-semibold py-2 rounded-lg text-sm">+ Add Faculty Member</button>
+</form>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 border-b text-xs uppercase text-slate-500">
+      <tr><th class="p-3">Name</th><th class="p-3">Designation</th><th class="p-3">Username</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for f in faculty %}
+      <tr>
+        <td class="p-3 font-semibold">{{ f['name'] }}</td>
+        <td class="p-3">{{ f['designation'] }}</td>
+        <td class="p-3 font-mono text-xs">{{ f['username'] }}</td>
+        <td class="p-3">{{ f['status'] }}</td>
+        <td class="p-3"><a href="{{ url_for('hod.faculty_detail', faculty_id=f['id']) }}" class="text-indigo-600 hover:underline">Manage</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

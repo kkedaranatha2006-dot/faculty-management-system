@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto mt-8 bg-white p-8 rounded-2xl shadow border border-slate-200">
+  <h1 class="text-xl font-bold mb-4">Register HOD Account</h1>
+  <form method="post" class="space-y-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input type="text" name="name" placeholder="Full Name" required class="w-full border rounded-lg px-3 py-2 text-sm" />
+    <input type="text" name="department" placeholder="Department (e.g., CSE)" required class="w-full border rounded-lg px-3 py-2 text-sm" />
+    <input type="email" name="email" placeholder="Official Email" required class="w-full border rounded-lg px-3 py-2 text-sm" />
+    <input type="password" name="password" placeholder="Password (min 12 chars)" required class="w-full border rounded-lg px-3 py-2 text-sm" />
+    <input type="password" name="password_confirm" placeholder="Confirm Password" required class="w-full border rounded-lg px-3 py-2 text-sm" />
+    <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-2 rounded-lg text-sm">Create HOD Account</button>
+  </form>
+</div>
+{% endblock %}

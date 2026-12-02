@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Departmental Responsibilities</h1>
+<form method="post" class="bg-white p-5 rounded-xl border mb-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <select name="faculty_id" required class="border rounded-lg px-3 py-2 text-sm bg-white">
+    {% for f in faculty %}<option value="{{ f['id'] }}">{{ f['name'] }}</option>{% endfor %}
+  </select>
+  <input type="text" name="duty" placeholder="Responsibility (e.g., NBA Coordinator)" required class="border rounded-lg px-3 py-2 text-sm" />
+  <input type="text" name="details" placeholder="Details (optional)" class="border rounded-lg px-3 py-2 text-sm" />
+  <button type="submit" class="sm:col-span-3 bg-indigo-600 text-white font-semibold py-2 rounded-lg text-sm">+ Assign Duty</button>
+</form>
+
+<div class="bg-white rounded-xl border overflow-hidden">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 border-b text-xs uppercase text-slate-500">
+      <tr><th class="p-3">Faculty</th><th class="p-3">Duty</th><th class="p-3">Details</th><th class="p-3">Action</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for d in duties %}
+      <tr>
+        <td class="p-3 font-medium">{{ d['faculty_name'] }}</td>
+        <td class="p-3 font-semibold">{{ d['duty'] }}</td>
+        <td class="p-3">{{ d['details'] or '-' }}</td>
+        <td class="p-3">
+          <form method="post" action="{{ url_for('duties.delete_duty', duty_id=d['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="text-rose-600 text-xs hover:underline">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
